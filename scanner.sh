@@ -39,7 +39,7 @@ declare -A service=(
 )
 
 
-echo "welcome in mini scanner "
+echo "Welcome to mini scanner "
 
 read -p "enter target ip : " ip
 
@@ -73,11 +73,11 @@ done)
 
 
 
-echo "================ Network scannner ================"
+echo "================ Network scanner ================"
 
 echo "1. Target ip : $ip "
 
-echo "2. statue : $statue" 
+echo "2. status : $statue" 
 
 echo "3. port range :$start-$end "
 
@@ -104,7 +104,7 @@ mkdir -p Report
 {
         echo "$ip"
         echo "$statue"
-        echo "port you choose range :$start-$end"
+        echo "port range :$start-$end"
         echo "$oport"
         echo "time spent : ${minute}m ${second}s "
         echo ""

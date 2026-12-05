@@ -41,6 +41,26 @@ declare -A service=(
 
 echo "Welcome to mini scanner "
 
+# grab the banner of an open port (first line the service sends)
+# HTTP ports do not send one by themselves, so we ask with a HEAD request
+get_banner() {
+        local port=$1
+        local banner
+        case $port in
+                80|8080|8443)
+                        http_resp=$(timeout 2 bash -c "exec 3<>/dev/tcp/$ip/$port && printf 'HEAD / HTTP/1.0\r\n\r\n' >&3 && head -20 <&3" 2>/dev/null | tr -d '\r')
+                        banner=$(echo "$http_resp" | grep -i '^Server:' | head -1 | cut -d: -f2- | xargs)
+                        if [ -z "$banner" ]; then
+                                banner=$(echo "$http_resp" | head -1)
+                        fi
+                        ;;
+                *)
+                        banner=$(timeout 2 bash -c "exec 3<>/dev/tcp/$ip/$port && head -1 <&3" 2>/dev/null | tr -d '\r')
+                        ;;
+        esac
+        echo "${banner:-unknown}"
+}
+
 read -p "enter target ip : " ip
 
 echo "please wait..................."
@@ -66,7 +86,8 @@ fi
 oport=$(for ((port=start; port<=end; port++)); do
         nport=${service[$port]:-Unknown}
         if timeout 1 bash -c "echo > /dev/tcp/$ip/$port" 2>/dev/null; then
-                echo "$port          OPEN      $nport "
+                banner=$(get_banner $port)
+                echo "$port          OPEN      $nport   $banner"
         else    echo "$port          CLOSE     $nport"
         fi
 done)
@@ -81,7 +102,7 @@ echo "2. status : $statue"
 
 echo "3. port range :$start-$end "
 
-echo "portnum     state     service "
+echo "portnum     state     service   version"
 
 echo "$oport"
 

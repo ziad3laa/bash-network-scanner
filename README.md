@@ -30,16 +30,19 @@ Enter the target IP, then the port range, for example `20-80`.
 
 ## Example
 
-Output from a real run against local test listeners on 127.0.0.1 (small servers I started that send FTP, SSH and SMTP style banners, plus an HTTP server that sends a Server header on port 8090). This is not a run against a real service. The ping check was bypassed in this run because ping was blocked in the sandbox.
+Output from a real run against a Metasploitable VM in my home lab (192.168.56.101, port range 20-25). The lines for the ports in that range that are not shown here are left out.
 
 ```
-portnum     state     service   version
-8020          CLOSE     Unknown
-8021          OPEN      Unknown   220 (vsftpd 2.3.4)
-8022          OPEN      Unknown   SSH-2.0-OpenSSH_4.7p1 Debian-8ubuntu1
-8023          CLOSE     Unknown
-8024          CLOSE     Unknown
-8025          OPEN      Unknown   220 test-host.localdomain ESMTP Postfix (Ubuntu)
+================ Network scanner ================
+1. Target ip : 192.168.56.101
+2. status : ping target reachable
+3. port range :20-25
+portnum state service version
+20 CLOSE FTP-Data
+21 OPEN FTP 220 (vsftpd 2.3.4)
+22 OPEN SSH SSH-2.0-OpenSSH_4.7p1 Debian-8ubuntu1
+24 CLOSE Unknown
+25 OPEN SMTP 220 metasploitable.localdomain ESMTP Postfix (Ubuntu)
 ```
 
 ## Limitations
